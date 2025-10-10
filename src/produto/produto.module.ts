@@ -5,7 +5,7 @@ import { ProdutoController } from './controllers/produto.controller';
 import { ProdutoService } from './services/produto.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Produto])],
+  imports: [TypeOrmModule.forFeature([Produto]), ProdutoModule],
   providers: [ProdutoService],
   controllers: [ProdutoController],
   exports: [],

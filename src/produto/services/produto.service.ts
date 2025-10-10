@@ -2,12 +2,14 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DeleteResult, ILike, Repository } from 'typeorm';
 import { Produto } from '../entities/produto.entity';
+import { ProdutoService } from './produto.service';
 
 @Injectable()
 export class ProdutoService {
   constructor(
     @InjectRepository(Produto)
     private produtoRepository: Repository<Produto>,
+    private ProdutoService: ProdutoService,
   ) {}
 
   async findAll(): Promise<Produto[]> {
@@ -46,11 +48,15 @@ export class ProdutoService {
   }
 
   async create(produto: Produto): Promise<Produto> {
+    await this.ProdutoService.findById(produto.categoria.id);
+
     return await this.produtoRepository.save(produto);
   }
 
   async update(produto: Produto): Promise<Produto> {
     await this.findById(produto.id);
+
+    await this.ProdutoService.findById(produto.categoria.id);
 
     return await this.produtoRepository.save(produto);
   }
